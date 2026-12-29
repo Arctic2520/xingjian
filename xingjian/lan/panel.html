@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>星笺 · 手机访问</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/app/logo.svg"><meta name="theme-color" content="#0a1122">
+<style>
+@font-face{font-family:Star;src:url("/app/title.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{color:#f4ead7;margin:0;padding:clamp(16px,5vw,74px) 18px 24px;background:radial-gradient(circle at 50% 0%,#12203b,#080e1e 66%);min-height:100vh;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif;color-scheme:dark}
+main{width:min(870px,100%);margin:auto;box-shadow:0 24px 88px #0508157d;border-radius:26px;overflow:hidden;border:1px solid #c6dcff2b;background:#101a30}
+header{padding:32px 40px;background:linear-gradient(90deg,#070d1f5e,transparent),url("/app/scenic.webp") center/cover}
+header img{width:35px;height:35px;vertical-align:-7px;margin-right:12px}
+h1,h2,.small-title{font-family:Star,"Songti SC","SimSun",serif;font-weight:600}
+h1{font-size:31px;margin:0 0 8px;color:#efd098;letter-spacing:.12em}
+h2{font-size:24px;line-height:1.55;margin:0 0 14px}
+a,button,select{font:inherit}
+button,a.main-btn{display:inline-flex;justify-content:center;align-items:center;border-radius:12px;font-size:15px;border:0;line-height:1.5;min-height:46px;cursor:pointer;background:linear-gradient(120deg,#f5dcad,#edc885);color:#1b2030;padding:10px 19px;text-decoration:none;font-weight:600}
+button:hover,a.main-btn:hover{filter:brightness(1.08)}
+button.stop{background:transparent;border:1px solid #f4cd843e;color:#f2d196}
+p{color:#b5c0d5;margin:0 0 16px}
+header p{color:#e1e7f1}
+section{display:grid;grid-template-columns:auto minmax(230px,270px);align-items:center;gap:40px;padding:32px 40px}
+label{display:block;color:#dfceaf;margin:10px 0}
+select{color:#f5e9d5;border-radius:10px;min-height:46px;outline-offset:3px;padding:7px 12px;border:1px solid #8594b057;background:#0b1326}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+aside{padding:22px;background:radial-gradient(circle at 80% 10%,#203252,#17233d);border:1px solid #99b5e522;border-radius:18px;color:#b5c0d5;font-size:14px}
+aside p{margin:0 0 6px}
+.small-title{color:#f2d397;font-size:18px;margin-bottom:9px;display:block}
+aside .mark{display:block;width:62px;margin:0 0 18px}
+footer{font-size:13px;margin:0 auto 0;padding:18px 40px 24px;border-top:1px solid #8191b629;color:#99a8c1}
+a{color:#e6c991}
+section:not(.[[mode]]){display:none}
+.warning{color:#fcc8ad;background:#9f4c3c1c;border-left:3px solid #e1a27e;margin:20px 38px 0;padding:10px 16px}
+.warning:empty{display:none}
+.qr{display:block;width:min(100%,250px);border-radius:14px;margin:auto}
+.address{display:block;overflow-wrap:anywhere;color:#e9d4ae;background:#091327;border:1px solid #90a7bf2e;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45;margin:10px 0 14px;user-select:all}
+.time{color:#e0c695;font-size:14px}
+@media(max-width:680px){section{grid-template-columns:1fr;gap:20px}header,section,footer{padding:23px}.live>div:last-of-type{grid-row:1}.qr{max-width:200px}h1{font-size:26px}.controls>*{flex:1}}
+</style>
+</head>
+<body><main>
+<header>
+<h1><img alt="" src="/app/logo.svg">星笺</h1>
+<p>你的中西占算手记</p>
+<a class="main-btn" target="_blank" rel="noopener" href="/app/">在电脑上打开　↗</a>
+</header>
+<div class="warning" role="alert">[[message]]</div>
+<section class="ready">
+<div>
+<h2>在同一 Wi-Fi 下用手机打开</h2>
+<p>先让手机和电脑连接同一个可信的家庭网络。电脑使用网线也可以，只需连接同一台路由器。</p>
+<form action="/start" method="post" autocomplete="off">
+<input type="hidden" name="nonce" value="[[nonce]]">
+<label for="ip">选择电脑在此网络中的地址</label>
+<div class="controls"><select name="ip" id="ip">[[addresses]]</select>
+<button type="submit">开启手机访问</button></div></form>
+</div>
+<aside><img class="mark" alt="" src="/app/logo.svg"><span class="small-title">当前仅电脑可用</span>
+<p>开启后，拿到临时链接的同网段设备可以读取网页。每台设备独立保存手记。请勿在酒店、车站等公共 Wi-Fi 中启用。</p></aside>
+</section>
+<section class="live">
+<div>
+<h2>用手机相机扫描二维码</h2>
+<p>请在手机浏览器中打开，保持电脑开机并保留启动窗口。也可以把下方临时网址输入手机浏览器。</p>
+<code class="address">[[link]]</code>
+<p class="time">本次访问截至 [[expiry]]</p>
+<form action="/stop" method="post">
+<input type="hidden" name="nonce" value="[[nonce]]">
+<button type="submit" class="stop">停止手机访问</button>
+</form>
+</div>
+<div><img src="[[qr]]" class="qr" alt="星笺临时访问二维码"></div>
+</section>
+<section class="offline">
+<div><h2>暂未找到可共享的网络</h2><p>电脑仍可正常使用。连接家庭 Wi-Fi 或接通路由器的网线后，请重新运行启动器。</p></div>
+<aside><span class="small-title">还有其他打开方式</span><p>电脑可以直接打开单文件离线版。手机可用私有网页版。</p></aside>
+</section>
+<footer>局域网版仅提供静态网页。关闭命令窗口后，临时链接失效。更换电脑地址、端口或浏览器前，请先在「手记」中导出备份。</footer>
+</main></body></html>

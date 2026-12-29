@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#090f1f" />
+    <meta name="format-detection" content="telephone=no,email=no,address=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="星笺，随身的中西占算手记。塔罗、八字、星盘与六爻，在自己的设备上探索传统文化与自我觉察。"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="星笺" />
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <link rel="apple-touch-icon" href="./touch.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" href="./brush.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./display.woff2" crossorigin />
+    <link rel="preload" as="image" href="./scenic.webp" />
+    <meta property="og:title" content="星笺 · 中西占算" />
+    <meta property="og:description" content="从今日一牌到八字与星盘，54 种方式，打开即用。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="星笺" />
+    <meta property="og:url" content="https://arctic2520.github.io/xingjian/" />
+    <meta property="og:image" content="https://arctic2520.github.io/xingjian/large.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="星笺的金色星芒" />
+    <meta name="twitter:card" content="summary" />
+    <title>星笺 · 中西占算手记</title>
+    <style>
+      body {
+        margin: 0;
+        background: #090f1f;
+        color: #f3e1bc;
+      }
+      #boot {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        align-content: center;
+        gap: 18px;
+        background: radial-gradient(ellipse at 50% 41%, #1b3259, #090f1f 70%);
+        font:
+          30px 'STKaiti',
+          'KaiTi',
+          serif;
+        letter-spacing: 5px;
+        color: #f9dfae;
+      }
+      #boot svg {
+        filter: drop-shadow(0 0 10px #f6c87547);
+      }
+      #boot a {
+        font:
+          15px system-ui,
+          sans-serif;
+        color: inherit;
+        letter-spacing: normal;
+      }
+      @keyframes appear-help {
+        to {
+          visibility: visible;
+        }
+      }
+      #boot a {
+        visibility: hidden;
+        animation: appear-help 0.1s 7s forwards;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes start-move {
+          to {
+            transform: rotate(90deg);
+          }
+        }
+        #boot svg {
+          animation: start-move 3s ease-in-out infinite;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" role="status" aria-label="正在加载星笺">
+        <svg viewBox="0 0 64 64" width="50" height="50" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#f3d29b" />
+          <path
+            fill="#f7da9a"
+            d="M32 1 36 25 49 15 39 28 63 32 39 36 49 49 36 39 32 63 28 39 15 49 25 36 1 32 25 28 15 15 28 25Z"
+          />
+          <path fill="#172944" d="M32 22 35 29 42 32 35 35 32 42 29 35 22 32 29 29Z" />
+        </svg>
+        星笺
+        <a href="./">加载较慢，点此重新打开</a>
+      </div>
+    </div>
+    <noscript>请在浏览器中开启 JavaScript，以使用本地排盘和抽牌。</noscript>
+    <script type="module" src="/star/main.tsx"></script>
+  </body>
+</html>

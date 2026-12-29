@@ -1,0 +1,495 @@
+/* Each card has two physical faces. The static state always shows its final side. */
+.daily-flip,
+.read-art > span.turn-card:first-child,
+.read-art > span.card-still:first-child {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 6%;
+  transform-style: preserve-3d;
+  animation: none;
+}
+.three-daily .daily-flip img,
+.turn-card img,
+.card-still img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.three-daily button {
+  perspective: 800px;
+}
+.three-daily .daily-flip .flip-back {
+  transform: rotateY(0deg);
+}
+.three-daily .daily-flip .flip-face {
+  transform: rotateY(180deg);
+}
+.three-daily .daily-flip .flip-face.inverted {
+  transform: rotateY(180deg) rotateZ(180deg);
+}
+.three-daily .selected .daily-flip {
+  transform: rotateY(180deg);
+}
+.read-art {
+  perspective: 850px;
+}
+.read-art .turn-card img.read-back {
+  transform: rotateY(180deg);
+}
+.read-art img.read-face.reversed {
+  transform: rotateZ(180deg);
+}
+.book-card > div,
+.draw-back {
+  position: relative;
+  border-radius: 6%;
+}
+.book-card:hover img,
+.three-daily button:not(:disabled):hover img.flip-back,
+.draw-back:not(:disabled):not(.chosen):hover img {
+  transform: none;
+}
+.draw-back.chosen::after {
+  opacity: 0.45;
+}
+.draw-back.chosen span {
+  z-index: 1;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 7px, 0);
+    }
+  }
+  @keyframes opening {
+    from {
+      opacity: 0.1;
+      transform: translate(0, 10%) scale(0.9) rotate(-3deg);
+    }
+  }
+  @keyframes lift-panel {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+      scale: 0.982;
+    }
+  }
+  @keyframes sail {
+    from {
+      opacity: 0;
+      translate: 0 9px;
+      scale: 0.98;
+    }
+  }
+  @keyframes illuminate {
+    0% {
+      transform: translate3d(-108%, 0, 0);
+      opacity: 0;
+    }
+    20%,
+    75% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translate3d(111%, 0, 0);
+      opacity: 0;
+    }
+  }
+  @keyframes breathe-sky {
+    from {
+      translate: 0 1px;
+    }
+    to {
+      translate: 0 -5px;
+    }
+  }
+  @keyframes turn-sky {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes warm {
+    from {
+      opacity: 0.55;
+      scale: 0.95;
+    }
+    to {
+      opacity: 1;
+      scale: 1.07;
+    }
+  }
+  @keyframes collect {
+    0% {
+      scale: 0.72;
+      rotate: -16deg;
+    }
+    55% {
+      scale: 1.22;
+      rotate: 8deg;
+    }
+  }
+  @keyframes exchange {
+    0% {
+      opacity: 0.1;
+      transform: translateY(13px) rotateY(-180deg) scale(0.92);
+    }
+    26% {
+      opacity: 1;
+    }
+    53% {
+      transform: translateY(-7px) rotateY(-77deg) scale(1.02);
+    }
+    100% {
+      transform: translateY(0) rotateY(0);
+    }
+  }
+  @keyframes show-face {
+    from {
+      opacity: 0.28;
+      scale: 0.93;
+    }
+  }
+  .page {
+    animation: arrive 0.34s var(--curve);
+  }
+  .popup[open] {
+    animation: lift-panel 0.3s var(--curve);
+  }
+  .popup[open]::backdrop {
+    animation: show-face 0.25s var(--curve);
+  }
+  .hero-card {
+    animation: opening 0.88s var(--curve) backwards;
+  }
+  .h-mid {
+    animation-duration: 0.66s;
+  }
+  .hero-card::before {
+    animation: illuminate 1.38s 0.32s var(--curve);
+  }
+  .hero-card.h-right::before {
+    animation-delay: 0.69s;
+  }
+  .hero-card.h-mid::before {
+    animation-delay: 0.5s;
+  }
+  .sky-art {
+    animation: breathe-sky 4.8s ease-in-out infinite alternate;
+    transition: transform 0.55s var(--curve);
+  }
+  .hero[data-lit='yes'] .sky-art {
+    transform: rotateX(var(--bend-x, 0deg)) rotateY(var(--bend-y, 0deg));
+  }
+  .dial {
+    animation: turn-sky 178s linear infinite;
+  }
+  .orbit-light {
+    animation: warm 3.9s ease-in-out infinite alternate;
+  }
+  .hero-night {
+    transition: transform 1.22s var(--curve);
+  }
+  .hero[data-lit='yes'] .hero-night {
+    transform: scale(1.026);
+  }
+  .brand .brand-star {
+    transition: rotate 0.95s var(--curve);
+  }
+  .brand:hover .brand-star {
+    rotate: 45deg;
+  }
+  .solid,
+  .soft,
+  .danger,
+  .more-tools,
+  .mast-right button,
+  .back-btn,
+  .page-heading .fav-toggle,
+  .history-item {
+    transition:
+      color 0.23s,
+      background-color 0.23s,
+      border-color 0.23s,
+      box-shadow 0.32s,
+      transform 0.27s var(--pop),
+      scale 0.27s var(--pop);
+  }
+  .mast-right button:active,
+  .back-btn:active,
+  .fav-toggle:active,
+  .book-card:active,
+  .draw-back:active {
+    scale: 0.94;
+  }
+  .fav-toggle.is-on svg,
+  .wide-nav button.is-on svg,
+  .bottom-nav button.is-on svg {
+    animation: collect 0.38s var(--curve);
+  }
+  .method-box {
+    --st: 0s;
+    animation: sail 0.48s var(--curve) var(--st) backwards;
+    transition:
+      transform 0.38s var(--curve),
+      box-shadow 0.34s,
+      scale 0.28s var(--pop);
+  }
+  .method-box:nth-child(2) {
+    --st: 0.032s;
+  }
+  .method-box:nth-child(3) {
+    --st: 0.064s;
+  }
+  .method-box:nth-child(4) {
+    --st: 0.096s;
+  }
+  .method-box:nth-child(n + 5):nth-child(-n + 8) {
+    --st: 0.13s;
+  }
+  .method-box:nth-child(n + 9):nth-child(-n + 12) {
+    --st: 0.165s;
+  }
+  .method-box:active {
+    scale: 0.978;
+  }
+  .method-box .tile-link:active {
+    transform: none;
+  }
+  .method-box::before,
+  .method-box::after,
+  .combo-banner::after {
+    transition:
+      opacity 0.28s,
+      filter 0.36s;
+  }
+  .combo-banner {
+    transition:
+      transform 0.4s var(--curve),
+      box-shadow 0.35s;
+  }
+  .method-box[data-lit='yes']::after {
+    filter: brightness(1.45);
+  }
+  .method-box[data-lit='yes']::before,
+  .combo-banner[data-lit='yes']::after {
+    opacity: 1;
+    filter: brightness(1.4);
+  }
+  .daily-flip {
+    transition:
+      transform 0.76s cubic-bezier(0.3, 0.02, 0.15, 1),
+      translate 0.45s var(--pop);
+  }
+  .three-daily button {
+    animation: sail 0.61s var(--curve) backwards;
+    transition:
+      opacity 0.45s,
+      filter 0.7s,
+      transform 0.67s var(--curve);
+  }
+  .three-daily button:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .three-daily button:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .three-daily .selected .daily-flip {
+    translate: 0 -4px;
+  }
+  .read-art > span.turn-card:first-child {
+    animation: exchange 0.78s cubic-bezier(0.25, 0.1, 0.24, 1) calc(var(--offset) * 0.075s) backwards;
+  }
+  .read-art > span.card-still:first-child {
+    animation: show-face 0.35s var(--curve) backwards;
+  }
+  .map-card img {
+    animation: show-face 0.43s var(--curve) calc(var(--slot) * 0.045s) backwards;
+  }
+  .book-card > div,
+  .draw-back {
+    transition:
+      transform 0.38s var(--curve),
+      translate 0.32s var(--curve),
+      scale 0.26s var(--pop),
+      box-shadow 0.32s;
+  }
+  .draw-back {
+    animation: sail 0.43s var(--curve) calc(var(--offset) * 0.016s) backwards;
+  }
+  .draw-back.chosen span {
+    animation: collect 0.34s var(--pop);
+  }
+  .draw-back::after,
+  .book-card > div::after {
+    transition: opacity 0.3s;
+    opacity: 0.6;
+  }
+}
+@media screen and (hover: hover) and (pointer: fine) {
+  .catalog .text-tabs button:hover,
+  .mast-right .icon-btn:hover,
+  .mast-right .user-btn:hover,
+  .catalog .text-tabs button.is-on,
+  .wide-nav button:hover,
+  .mast-right button:focus-visible {
+    color: #ffe2ad;
+  }
+  .mast-right button:hover,
+  .back-btn:hover,
+  .page-heading .fav-toggle:hover {
+    border-color: #e8d2a780;
+    background-color: #b7d4ff12;
+    box-shadow:
+      inset 0 1px 1px #f9fcff2e,
+      0 6px 18px #080d252e;
+  }
+  .solid:not(:disabled):hover {
+    background:
+      radial-gradient(ellipse 42% 72% at 46% 4%, #fffdd283, transparent),
+      linear-gradient(112deg, #fff0cf, #f6cf90 54%, #ebbe7c);
+    box-shadow:
+      inset 0 2px 1px #fffbe969,
+      0 5px 28px #ffcb772f;
+  }
+  .soft:not(:disabled):hover,
+  .more-tools:hover {
+    border-color: #b6d7ff77;
+    background: #a6c7f220;
+  }
+  .method-box:hover,
+  .combo-banner:hover {
+    box-shadow:
+      inset 1px 1px 2px #e7f4ff33,
+      inset 0 -1px 2px #f2cfeb1a,
+      0 14px 34px -19px #040c21ee;
+  }
+  .method-box .fav-toggle:hover {
+    color: var(--gold);
+    opacity: 1;
+    background: #cfe0ff12;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.reduce) .method-box:hover {
+      transform: perspective(1100px) translateY(-4px) rotateX(var(--bend-x, 0deg)) rotateY(var(--bend-y, 0deg));
+    }
+    html:not(.reduce) .mast-right button:hover,
+    html:not(.reduce) .combo-banner:hover {
+      transform: translateY(-2px);
+    }
+    html:not(.reduce) .book-card:hover > div,
+    html:not(.reduce) .draw-back:not(:disabled):not(.chosen):hover {
+      transform: perspective(850px) rotateX(var(--bend-x, 0deg)) rotateY(var(--bend-y, 0deg));
+      translate: 0 -5px;
+      box-shadow:
+        0 7px 18px #0006,
+        0 0 12px #ffd48c24;
+    }
+    .draw-back:not(:disabled):not(.chosen):hover::after,
+    .book-card:hover > div::after {
+      opacity: 1;
+      background: radial-gradient(
+        ellipse at var(--glint-x, 50%) var(--glint-y, 50%),
+        #fff9d646,
+        transparent 60%
+      );
+    }
+    html:not(.reduce) .three-daily button:not(:disabled):hover .daily-flip {
+      translate: 0 -8px;
+      transform: rotateX(var(--bend-x, 0deg)) rotateY(var(--bend-y, 0deg));
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .turn-card .read-back {
+    display: none;
+  }
+  .method-box:hover,
+  .book-card:hover img,
+  .solid:not(:disabled):hover {
+    transform: none;
+  }
+}
+.reduce .turn-card .read-back {
+  display: none;
+}
+.reduce .method-box:hover,
+.reduce .solid:not(:disabled):hover {
+  transform: none;
+}
+@media print {
+  .turn-card .read-back,
+  .atmosphere {
+    display: none !important;
+  }
+  .read-art img.read-face.reversed {
+    transform: rotate(180deg);
+  }
+}
+
+/* Conserve battery while scrolling through the long catalog. */
+.hero.resting .sky-art,
+.hero.resting .glint,
+.hero.resting .dial,
+.hero.resting .orbit-light {
+  animation-play-state: paused;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .coin-display {
+    perspective: 750px;
+  }
+  .coin.rolling {
+    animation: release-coin 0.43s cubic-bezier(0.31, 0.15, 0.56, 0.97) both;
+  }
+  @keyframes release-coin {
+    0% {
+      transform: translateY(0) rotateX(0) rotateZ(0);
+    }
+    36% {
+      transform: translateY(-18px) rotateX(260deg) rotateZ(-9deg);
+    }
+    68% {
+      transform: translateY(-4px) rotateX(620deg) rotateZ(4deg);
+    }
+    86% {
+      transform: translateY(2px) rotateX(728deg) rotateZ(1deg);
+    }
+    100% {
+      transform: translateY(0) rotateX(720deg) rotateZ(0);
+    }
+  }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .hero-graphic:hover .h-left {
+    transform: translate(-64%, 8%) rotate(-16deg);
+  }
+  .hero-graphic:hover .h-right {
+    transform: translate(64%, 8%) rotate(16deg);
+  }
+  .hero-graphic:hover .h-mid {
+    transform: translateY(-1%);
+  }
+}
+.reduce .hero-graphic:hover .h-left {
+  transform: translate(-64%, 8%) rotate(-16deg);
+}
+.reduce .hero-graphic:hover .h-right {
+  transform: translate(64%, 8%) rotate(16deg);
+}
+.reduce .hero-graphic:hover .h-mid {
+  transform: translateY(-1%);
+}
