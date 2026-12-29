@@ -1,0 +1,1 @@
+import{c as s}from"./preferences-CnGU2WOw.js";import{s as a}from"./ziwei-card-combinations-B9rChLCX.js";import{f as c}from"./format-Ct9mPHr5.js";function u(r,t,n){if(!t?.length)return"";const o=s[r];return c(a(t).map(e=>{const{label:i}=o[e];return{school:e,label:i,ruleFocus:"",findings:n[e]()}}))}export{u as s};

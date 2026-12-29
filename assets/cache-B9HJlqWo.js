@@ -1,0 +1,1 @@
+import{f as i}from"./json-value-DxpuFFvO.js";function d(e,t,s,f){const o=e.get(t);if(o!==void 0)return o;const r=i(f());if(e.size>=s){const n=e.keys().next();n.done||e.delete(n.value)}return e.set(t,r),r}export{d as r};

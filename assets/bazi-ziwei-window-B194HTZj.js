@@ -1,0 +1,1 @@
+import{o as t,m as a,p as o}from"./record-coerce-DP6CZiP8.js";function r(e){const i=t(a(new Date(e.startTimestamp),e.timezone)).replace("T"," "),n=t(a(new Date(e.endTimestamp),e.timezone)).replace("T"," ");return`[${i}, ${n}) UTC${o(e.timezone)}`}export{r as f};

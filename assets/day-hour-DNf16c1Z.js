@@ -1,0 +1,1 @@
+import{d as a,e as t}from"./calendar-DVLvxEKn.js";function e(i,r,o){return a(i,r,o?.ziHourMode==="split-zi"?"00:00":"23:00",o?.nightZiStemMode)}function u(i,r){return e(t(i),i.hour,r)}export{e as b,u as r};

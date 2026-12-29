@@ -1,0 +1,1 @@
+const r=["core","challenge","root","aid","trend"],e='grid-cols-3 [grid-template-areas:"._trend_."_"challenge_core_aid"_"._root_."]',o="overflow-x-auto grid-cols-[repeat(5,minmax(106px,1fr))]";export{e as a,o as l,r};

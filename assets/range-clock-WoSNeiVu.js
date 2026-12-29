@@ -1,0 +1,1 @@
+import{t as r,o as c,m as s,p as m}from"./record-coerce-DP6CZiP8.js";function v(t){const o=t.timeStandard==="civil",e=o?t.timeZoneId:void 0,f=e?r(e):void 0,n=o?t.timezone??8:8;return i=>{const a=f?.(i)??n;return`${c(s(new Date(i),a)).replace("T"," ")}（${o?`UTC${m(a)}${e?`，${e}`:""}`:"北京时间"}）`}}export{v as q};
