@@ -1,3 +1,4 @@
+import { ReadingNotice } from './notice'
 import { reducedMotion } from './light'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { MoonStar, Sparkles, ChevronDown, Orbit, ArrowUp } from 'lucide-react'
@@ -166,6 +167,7 @@ export function Home({ filters, set }: { filters: HomeFilters; set: (v: HomeFilt
   return (
     <div className="home">
       <Hero />
+      <ReadingNotice />
       <section id="methods" className="catalog">
         <div className="catalog-top">
           <h2 className="brush head-or">

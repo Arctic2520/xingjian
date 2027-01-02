@@ -1,3 +1,4 @@
+import { ReadingNotice } from './notice'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Sparkles,
@@ -791,6 +792,7 @@ export function Method({ id, repeat }: { id: string; repeat?: Entry }) {
   return (
     <div className="subpage method-page">
       <Heading title={t.title} tool={t} sub={t.desc} />
+      <ReadingNotice />
       <div className="method-layout">
         <Aside t={t} />
         <form
@@ -907,6 +909,7 @@ export function Combine({ repeat }: { repeat?: Entry }) {
   return (
     <div className="subpage combine-page">
       <Heading title="多法合参" sub="选两到四种方法，放在同一页对照。" />
+      <ReadingNotice />
       <div className="combine-layout">
         <div className="panel form-stack">
           <Segments

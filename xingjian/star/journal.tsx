@@ -1,3 +1,4 @@
+import { ReadingNotice } from './notice'
 import { fileFor } from './files'
 import { useState, useRef } from 'react'
 import {
@@ -346,7 +347,8 @@ export function Settings() {
 export function About() {
   return (
     <div className="subpage narrow about-page">
-      <Heading title="关于星笺" sub="星笺 · 中西占算手记  1.2" />
+      <Heading title="关于星笺" sub="星笺 · 中西占算手记  1.2.1" />
+      <ReadingNotice full />
       <section className="panel form-stack">
         <h2 className="section-head">
           <Info size={18} />

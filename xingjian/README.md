@@ -1,8 +1,19 @@
-# 星笺 · 中西占算手记 1.2
+# 星笺 · 中西占算手记 1.2.1
+
+[打开网页版](https://arctic2520.github.io/xingjian/) · [备用入口](https://xingjian-oracle-arc27.arcticlin24.chatgpt.site/)
+
+> [!WARNING]
+> **占前警示**　占以自省，切勿盲从。各人因果，各自承当。
+>
+> 此处仅供自占。抽牌、起卦、排盘与解读均由程序完成，无人代占。
+>
+> 依传统因果观，起念在己，取舍在己。所作之业、所受之果，不因问卜而转由他人承担。
+>
+> 切勿为求一个满意的答案而反复占问。遇事请以事实为据，慎思而行。
 
 ## 先体验一次
 
-网页版已暂停公开访问。电脑可用[本地开发版](../README.md#本地开发)或单文件离线版，手机可用[同一 Wi-Fi 下的扫码版](#在手机和电脑上使用)。请使用本地启动器生成的临时二维码，原站固定二维码已停用。
+用手机或电脑打开网页版即可。换浏览器或网址前，建议先在「设置」导出手记。不同入口的本地资料不会自动同步。
 
 1. 打开「探索」，点击「塔罗牌」。默认是过去、现在、未来的三张牌。可以写下问题，选择「开始选牌」，点三张牌背，再点「翻开解读」。也可以直接点「随机抽取」。
 2. 想比较不同方法时，进入「合参」的「一问多算」，写下“这周我可以把精力放在哪里？”，勾选塔罗牌、梅花易数或六爻。选两至四种后点「开始合参」，点击任一结果切换详情。
@@ -212,13 +223,17 @@ node tools/standalone.mjs
 
 ## 分享地址与字体
 
-- 原站的固定分享入口已停用。若以后自行部署并开启分享，请同步修改 `star/ui.tsx` 中的 `publicUrl` 与 `index.html` 的 `og:url`、`og:image`，用新的首页地址重做 `static/share.png`。分享地址不要附带查询参数、个人资料或解读路径。
+- 分享按钮只使用固定的 GitHub Pages 首页地址。若自行部署到其他域名，请同步修改 `star/ui.tsx` 中的 `publicUrl` 与 `index.html` 的 `og:url`、`og:image`，用新的首页地址重做 `static/share.png`。分享地址不要附带查询参数、个人资料或解读路径。
 - `star/light.tsx`、`star/crystal.css`、`star/flow.css` 与 `star/narrow.css` 负责光效、字体、过渡和窄屏布局。视觉层不读取手记或档案。
 - 编译使用仓库内的 WOFF2 子集。若要增补标题字，可更新 `tools/heading-glyphs.txt`，在具备 Python 和 fonttools[woff] 的环境中运行 `python tools/typefaces.py MaShanZheng-Regular.ttf ZCOOLXiaoWei-Regular.ttf`。字体文件路径可替换为实际位置。
 
 ## 同网扫码版的源码
 
 压缩包中的 `lan` 目录包含可选的本地启动器。若要用新版本替换网页，先执行 `pnpm.cmd build`，再将 `dist` 中的全部内容压缩为 `lan/app.zip`，让 `index.html` 位于压缩包根目录。二维码由 Segno 1.6.6 在本机创建，许可文件见 `lan/segno/LICENSE`。
+
+## 占前警示的用意
+
+警示提醒使用者独立判断，避免反复求问。相关思路可参阅[《周易·蒙》](https://zh.wikisource.org/wiki/周易/蒙)、[《增支部》5.57](https://dhammatalks.net/suttacentral/sc2016/sc/zh/an5.57.html)及[澳大利亚塔罗协会伦理守则](https://www.tarotguildaustralia.com/code-of-ethics)。文中有关因果的表述属于本站的文化立场，未作宗教效力承诺。
 
 ## 开源与素材
 

@@ -1,7 +1,10 @@
 import { tools, decks, chooseTools, bornTools } from '../star/catalog'
 import { allSpreads, readCards, deckOf, deckCounts, type Form } from '../star/core'
 import { compute } from '../star/compute'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { ReadingNotice, readingNotice } from '../star/notice'
 import { geomancy } from '../star/quick'
 import assert from 'node:assert/strict'
 import { imagePath, initialForm, entryOf, personA } from '../star/core'
@@ -9,6 +12,22 @@ import { layouts } from '../star/layouts'
 import { offsetOf, cityList } from '../star/places'
 import { backup, loadBackup, aiUrl } from '../star/storage'
 import { toInput, validate } from '../star/compute'
+// Keep the public warning readable before opening details, and in sync with both READMEs.
+{
+  const compact = renderToStaticMarkup(createElement(ReadingNotice))
+  const summary = compact.split('</summary>')[0]
+  for (const text of [readingNotice.title, readingNotice.caution, readingNotice.principle])
+    assert.ok(summary.includes(text))
+  const full = renderToStaticMarkup(createElement(ReadingNotice, { full: true }))
+  assert.ok(!full.includes('<details'))
+  const docs = [readFileSync('README.md', 'utf8')]
+  if (existsSync('../xingjian/package.json') && existsSync('../README.md'))
+    docs.push(readFileSync('../README.md', 'utf8'))
+  for (const text of Object.values(readingNotice)) {
+    assert.ok(compact.includes(text) && full.includes(text))
+    assert.ok(docs.every((doc) => doc.includes(text)))
+  }
+}
 let count = 0,
   failed = 0
 const dir = process.env.DUMP

@@ -1,3 +1,4 @@
+import { ReadingNotice } from './notice'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ChevronLeft, ChevronRight, Check, RotateCcw, Shuffle, Sparkles, Undo2 } from 'lucide-react'
 import { byId } from './catalog'
@@ -64,6 +65,7 @@ export function Daily() {
   return (
     <div className="subpage">
       <Heading title="今日一牌" />
+      <ReadingNotice />
       <section className="daily-scene">
         <Mark size={45} />
         <h2 className="brush">凭直觉，选一张牌</h2>
